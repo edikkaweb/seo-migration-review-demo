@@ -48,7 +48,7 @@ export function render(lang, reports) {
 <div class="matrix" aria-hidden="true">${matrix}</div>
 <p class="key"><span>${t('86 avec décision','86 assigned')}</span><span>${t('14 sans décision','14 unassigned')}</span></p>
 <p class="readout">${t('Clics de ces 14 pages','Clicks on those 14 pages')} <strong>${t('3 100 sur 10 000','3,100 of 10,000')}</strong></p>
-<p class="note">${t('13 pages à 200 clics et une à 500. Les clics passés ne prédisent aucune perte de trafic.', '13 pages with 200 clicks each and one with 500. Historical clicks cannot predict traffic loss.')}</p>
+<p class="note">${t('13 pages à 200 clics et une à 500. Les clics passés ne permettent pas de prédire une perte de trafic.', '13 pages with 200 clicks each and one with 500. Past clicks cannot tell us whether traffic will drop.')}</p>
 </figure>
 </div>
 <section id="results"><div><p class="label">01 / ${t('Résultats','Results')}</p>
