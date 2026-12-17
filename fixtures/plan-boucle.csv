@@ -1,0 +1,3 @@
+"source_url";"decision";"target_url";"planned_status";"reason"
+"https://atelier.example/a";"redirect";"https://atelier.example/b";"301";""
+"https://atelier.example/b";"redirect";"https://atelier.example/a";"301";""

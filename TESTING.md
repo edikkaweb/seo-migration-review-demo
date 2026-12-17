@@ -1,3 +1,24 @@
+# Vérification du labo et des preuves · Reproduction
+
+## 17 décembre 2026 · Moteur 1.1.0, méthode 1.0.0
+
+Dans une copie propre, exécuter `npm ci` et `npm run verify`. La vérification reconstruit les fichiers, exécute les tests Node et compare les quatre rapports à des résultats attendus indépendants du rendu. Ouvrir `npm run preview:pages` sur le port 4179. L’application originale reste accessible séparément avec `npm run preview`.
+
+From a clean checkout, run `npm ci` and `npm run verify`. Start `npm run preview:pages` and visit [the English report](http://127.0.0.1:4179/seo-migration-review-demo/index-en.html). From `build/pages`, verify the listed hashes with `shasum -a 256 -c SHA256SUMS.txt`.
+
+| Cas / Case | URL avec décision / Assigned | Clics sans décision / Unassigned clicks | Vérification / Check |
+| --- | --- | --- | --- |
+| Initial | 86/100 | 3100/10000 | 13 × 200 + 500 |
+| Complété / Completed | 100/100 | 0/10000 | 74 keep, 18 redirect, 5 consolidate, 3 remove |
+| Boucle / Loop | 2/2 | 0/100 | /a and /b both lead back to the start |
+| Anomalies / Issues | 17/19 | 210/1670 | 1 missing count, 1 invalid count |
+
+For the issues case, use https://anomalies.atelier.example/ as both bases. Alert counts describe checks, not unique incidents. The two concentration checks for the completed plan describe the same five pages. Keep the original synthetic CSVs unchanged when comparing hashes. No HTTP responses are tested.
+
+---
+
+## Archive de la première version
+
 # Recette exécutée — édition 1.0.0
 
 3 octobre 2026. Les preuves de recette locale sont conservées sous `evidence/`. Les exécutions distantes et leur artefact de recette sont consultables dans [GitHub Actions](https://github.com/edikkaweb/seo-migration-review-demo/actions). Une réussite du build seule ne prouve pas le déploiement. Les captures utilisent des données fictives.

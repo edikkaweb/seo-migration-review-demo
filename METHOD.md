@@ -27,6 +27,18 @@ Un CSV Pages de Search Console peut être partiel ; les données sont générale
 | remove | Aucune destination ; statut vide ou 404/410. |
 | undecided | Aucune décision exploitable ; une destination candidate peut être conservée. |
 
+Les décisions sont lues sans tenir compte des majuscules ni des espaces répétés. Le texte d’origine est conservé dans les exports. Les libellés de la matrice et de l’atelier sont acceptés en plus des codes.
+
+| Code | Autres valeurs acceptées |
+| --- | --- |
+| keep | conserver |
+| redirect | rediriger, rediriger 301, 301 redirect, 301, 308 |
+| consolidate | consolider, fusionner, merge |
+| remove | retirer, supprimer, 404, 410 |
+| undecided | à décider, à analyser, sans décision, pending, unassigned, to analyze, investigate |
+
+La colonne de décision ne remplace jamais le statut HTTP prévu. Les erreurs sont affichées en premier dans le labo. Le regroupement des adresses relatives concerne uniquement la présentation. Les preuves conservent chaque occurrence.
+
 302/303/307 déclenchent une revue, sans les requalifier en statut permanent. Les statuts sont **prévus**, jamais observés. Une justification de remove/consolidate manquante est un point de revue, pas une omission automatique. La casse et les espaces autour du libellé décision sont tolérés, l’original reste intact.
 
 Sans décision, une destination différente de la source produit redirect avec origine inferred. Source = destination est ambiguous, jamais keep inféré. Sans destination et sans décision : undecided, jamais remove. Un redirect explicite vers soi-même est une auto-redirection et une boucle ; il compte comme décision renseignée.

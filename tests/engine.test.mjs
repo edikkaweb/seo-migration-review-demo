@@ -319,7 +319,7 @@ test("plusieurs défauts restent rattachés à une même ligne", () => {
     .filter((f) => f.planRows.includes(0))
     .map((f) => f.code);
   assert(codes.includes("TARGET_INVALID"));
-  assert(codes.includes("TARGET_MISSING"));
+  assert(!codes.includes("TARGET_MISSING"), "Une destination mal formée est présente");
   assert(codes.includes("STATUS_INCOMPATIBLE"));
 });
 test("somme non sûre non exportée comme dénominateur", () => {

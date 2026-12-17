@@ -1,12 +1,32 @@
-# Revue de migration SEO · Edikka
+# Migration SEO · Edikka
 
-**Votre plan de migration couvre-t-il vos URL importantes ?** Une application statique française pour rapprocher un plan CSV et un inventaire, expliquer les décisions manquantes et examiner les parcours prévus. Sans inscription, crawl, backend ou transmission des fichiers.
+**[Faire le labo en français](https://www.edikka.com/bibliotheque/controle-migration-seo#experiment)** · **[Open the English lab](https://www.edikka.com/en/library/seo-migration-review#experiment)**
 
-Le corpus fictif reproductible contient 100 URL et 10 000 clics. Le moteur retrouve 86 décisions renseignées, 14 URL absentes et 3 100 clics associés à ces absences (31 %). Le plan n’a ni boucle, chaîne ni conflit. Le second état atteint 100 % de couverture documentaire, sans prouver une migration réussie.
+[Résultats et fichiers FR](https://edikkaweb.github.io/seo-migration-review-demo/) · [Results and files EN](https://edikkaweb.github.io/seo-migration-review-demo/index-en.html)
 
-[Ouvrir la démonstration](https://edikkaweb.github.io/seo-migration-review-demo/) · [Bibliothèque Edikka](https://www.edikka.com/bibliotheque#github-lab) · [Insight Migration SEO](https://www.edikka.com/insights/seo/migration-seo-refonte-site-internet#seo-migration-review-demo)
+Sur 100 anciennes URL, les 14 absentes du plan fictif représentent 3 100 des 10 000 clics connus. La correction ajoute 14 décisions de conservation. Dans un autre fichier, deux décisions sur deux sont renseignées et les redirections forment une boucle. La couverture seule ne valide aucune migration.
 
-## Démarrage
+The fictional plan omits 14 of 100 URLs accounting for 3,100 of 10,000 recorded clicks. The revised plan adds 14 explicit keep decisions. The two-URL counterexample has full coverage and a redirect loop. No site is crawled and no loss of traffic is predicted.
+
+## Reproduire les résultats / Reproduce the results
+
+Node.js ≥ 22.12.0. Run the following in a clean checkout.
+
+```sh
+npm ci
+npm run verify
+npm run preview:pages
+```
+
+[FR en local](http://127.0.0.1:4179/seo-migration-review-demo/) · [EN locally](http://127.0.0.1:4179/seo-migration-review-demo/index-en.html)
+
+La commande de vérification reconstruit les quatre cas, les sept CSV et les rapports à partir des sources, puis vérifie leurs résultats et empreintes. Dans `build/pages`, lancez `shasum -a 256 -c SHA256SUMS.txt` pour contrôler les fichiers.
+
+Verification rebuilds all four cases, seven CSVs and reports from source and checks the results and file hashes. From `build/pages`, run `shasum -a 256 -c SHA256SUMS.txt` to check integrity. The files are synthetic. Hashes establish byte equality with the list, not authorship. Original decision notes are in French. See [method](METHOD.md), [tests](TESTING.md), [licence](LICENSE).
+
+## Application française hors ligne
+
+
 
 Node.js ≥ 22.12.0, npm. Depuis ce dossier :
 
@@ -16,13 +36,15 @@ npm run verify
 npm run preview
 ```
 
-Ouvrir `http://127.0.0.1:4179/seo-migration-review-demo/`. L’aperçu sert exclusivement `dist/` sous le sous-répertoire prévu pour GitHub Pages. `PORT=4191 npm run preview` permet un autre port. Une ouverture directe en `file://` ne charge pas les workers de manière fiable : utiliser l’aperçu HTTP.
+Ouvrir `http://127.0.0.1:4179/seo-migration-review-demo/`. L’aperçu sert exclusivement `dist/` pour l’application française hors ligne. `PORT=4191 npm run preview` permet un autre port. Une ouverture directe en `file://` ne charge pas les workers de manière fiable : utiliser l’aperçu HTTP.
 
 - **Ouvrir l’exemple** : résultats calculés et preuves.
 - **Mes fichiers CSV** : importer, vérifier séparateur et correspondance des colonnes, préciser les bases des URL relatives, confirmer puis analyser.
 - **Exporter** : plan annoté + URL à résoudre + manifeste facultatif. Corriger dans le tableur puis réimporter.
 
 Plan : `source_url,decision,target_url,planned_status,reason`. Seule source_url est toujours requise. Les colonnes ancienne/nouvelle URL peuvent être associées manuellement. Inventaire : `url,clicks`, clics facultatifs. Les en-têtes homonymes sont conservés et numérotés.
+
+Les [libellés des décisions](METHOD.md) sont reconnus en français et en anglais. Dans Excel, choisissez « Enregistrer sous » puis « CSV UTF-8 ».
 
 CSV UTF-8 avec/sans BOM, virgule/point-virgule/tabulation, CRLF/LF, champs cités et multilignes. Ni Excel, ZIP, API Search Console ni syntaxe Apache/nginx. Limites : 50 000 enregistrements hors en-tête, 20 Mio, 128 colonnes par fichier. La capacité mesurée figure dans [TESTING](TESTING.md).
 
@@ -55,6 +77,6 @@ Le rapport devient obsolète dès que les entrées changent. Les pourcentages so
 
 ## Publication
 
-Le dépôt public est [edikkaweb/seo-migration-review-demo](https://github.com/edikkaweb/seo-migration-review-demo). Le workflow contrôle le moteur, construit les fichiers statiques, teste Chromium et Firefox, puis publie exclusivement `dist/` sur GitHub Pages. Le statut de la livraison est consultable dans [Actions](https://github.com/edikkaweb/seo-migration-review-demo/actions). Voir [DEPLOYMENT](docs/DEPLOYMENT.md) pour reproduire la publication. Aucun fichier CSV utilisateur ne doit être ajouté au dépôt.
+Le dépôt public est [edikkaweb/seo-migration-review-demo](https://github.com/edikkaweb/seo-migration-review-demo). Le workflow contrôle le moteur, construit les fichiers statiques, teste Chromium et Firefox, puis publie exclusivement `build/pages/` sur GitHub Pages. Le statut de la livraison est consultable dans [Actions](https://github.com/edikkaweb/seo-migration-review-demo/actions). Voir [DEPLOYMENT](docs/DEPLOYMENT.md) pour reproduire la publication. Aucun fichier CSV utilisateur ne doit être ajouté au dépôt.
 
 Documentation : [METHOD](METHOD.md), [TESTING](TESTING.md), [CHANGELOG](CHANGELOG.md), [texte de bibliothèque](docs/LIBRARY-COPY.md). Le code original est fourni sous MIT avec attribution Edikka ; licences des dépendances conservées dans [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md).

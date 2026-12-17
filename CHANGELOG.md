@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 — 17 décembre 2026
+
+Deux éditions statiques des résultats, sept CSV, quatre rapports vérifiables et un contre-exemple de boucle. La commande inspect du worker fournit des résultats paginés pour le labo bilingue. Libellés français et anglais alignés avec les aides. Erreurs prioritaires, regroupement des adresses relatives et suppression des diagnostics secondaires non pertinents. Méthode de couverture 1.0.0 inchangée. Application originale conservée localement dans dist.
+
 ## 1.0.1 — 10 octobre 2026
 
 Compatibilité des matrices publiques Edikka FR/EN : en-têtes HTTP explicites prioritaires sur le statut de travail, libellés de décision reconnus, colonnes brutes préservées et valeurs inconnues non converties. Ajout de tests moteur et navigateur pour import, export et réimport. Le corpus fictif et les règles de couverture 1.0.0 restent inchangés.

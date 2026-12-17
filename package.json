@@ -1,6 +1,6 @@
 {
   "name": "@edikka/seo-migration-review-demo",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,9 @@
     "test:browser": "node tests/browser.mjs",
     "benchmark": "npm run compile && node tests/benchmark.mjs",
     "preview": "node scripts/serve.mjs",
-    "verify": "npm run typecheck && npm test && npm run build"
+    "verify": "npm run typecheck && npm test && npm run build:pages && node tests/pages.mjs",
+    "build:pages": "npm run build && node scripts/evidence/build.mjs",
+    "preview:pages": "node scripts/serve.mjs --pages"
   },
   "dependencies": {
     "papaparse": "5.5.3"

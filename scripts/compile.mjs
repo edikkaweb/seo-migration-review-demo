@@ -2,6 +2,8 @@ import { build } from "esbuild";
 await build({
   entryPoints: [
     "src/engine.ts",
+    "src/types.ts",
+    "src/inspect.ts",
     "src/csv.ts",
     "src/url.ts",
     "src/export.ts",

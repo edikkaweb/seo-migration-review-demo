@@ -1,6 +1,29 @@
 import { cell } from "./csv";
 import { normalize } from "./url";
 import type { CsvFile, Mapping, Options, PlanRow, Decision } from "./types";
+const labels: Record<string, Decision> = {
+  rediriger: "redirect",
+  "301": "redirect",
+  "308": "redirect",
+  fusionner: "consolidate",
+  merge: "consolidate",
+  retirer: "remove",
+  supprimer: "remove",
+  "à décider": "undecided",
+  "sans décision": "undecided",
+  pending: "undecided",
+  unassigned: "undecided",
+  conserver: "keep",
+  "rediriger 301": "redirect",
+  "301 redirect": "redirect",
+  consolider: "consolidate",
+  "404": "remove",
+  "410": "remove",
+  "à analyser": "undecided",
+  "to analyze": "undecided",
+  investigate: "undecided",
+};
+
 export function planRows(
   file: CsvFile,
   map: Mapping,
@@ -15,19 +38,8 @@ export function planRows(
     const target = targetText.trim()
       ? normalize(targetText, options.targetBase)
       : { original: targetText, key: null, fragment: "", notes: [] };
-    const raw = cell(original, map, "decision").trim().toLowerCase();
-    const labels: Record<string, Decision> = {
-      conserver: "keep",
-      "rediriger 301": "redirect",
-      "301 redirect": "redirect",
-      consolider: "consolidate",
-      "404": "remove",
-      "410": "remove",
-      "à analyser": "undecided",
-      "to analyze": "undecided",
-      investigate: "undecided",
-    };
-    let decision: Decision = labels[raw] ?? ([
+    const raw = cell(original, map, "decision").normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
+    let decision: Decision = Object.hasOwn(labels, raw) ? labels[raw] : ([
       "keep",
       "redirect",
       "consolidate",
@@ -51,7 +63,7 @@ export function planRows(
     const issues: string[] = [];
     if (!source.key) issues.push("SOURCE_INVALID");
     if (target.error) issues.push("TARGET_INVALID");
-    if (["redirect", "consolidate"].includes(decision) && !target.key)
+    if (["redirect", "consolidate"].includes(decision) && !targetText.trim())
       issues.push("TARGET_MISSING");
     if (decision === "unknown") issues.push("DECISION_UNKNOWN");
     if (decision === "ambiguous") issues.push("DECISION_AMBIGUOUS");
@@ -60,7 +72,7 @@ export function planRows(
       issues.push("TARGET_INCOMPATIBLE");
     if (decision === "remove" && targetText.trim())
       issues.push("TARGET_INCOMPATIBLE");
-    if (status) {
+    if (status && ["keep", "remove", "redirect", "consolidate"].includes(decision)) {
       const allowed =
         decision === "keep"
           ? ["200"]

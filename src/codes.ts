@@ -22,7 +22,7 @@ export const CODES: Record<string, [Severity, string, string, string]> = {
     "error",
     "decision",
     "Décision inconnue",
-    "Utiliser keep, redirect, consolidate, remove ou undecided.",
+    "Utiliser conserver (keep), rediriger (redirect), consolider (consolidate), retirer (remove) ou à décider (undecided).",
   ],
   DECISION_AMBIGUOUS: [
     "review",

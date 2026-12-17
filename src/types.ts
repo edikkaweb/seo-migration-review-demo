@@ -42,6 +42,7 @@ export interface InventoryRow {
   original: string[];
   url: UrlValue;
   clicks: number | null;
+  invalidValue?: string;
   clicksState: "known" | "missing" | "invalid";
   category: string;
   reason: string;
@@ -113,7 +114,7 @@ export interface Report {
   metrics: Metrics | null;
   options: Options;
 }
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 export const METHOD_VERSION = "1.0.0";
 export const MAX_ROWS = 50_000;
 export const MAX_BYTES = 20 * 1024 * 1024;

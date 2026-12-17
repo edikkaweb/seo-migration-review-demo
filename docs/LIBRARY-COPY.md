@@ -1,13 +1,13 @@
-# Texte de présentation du Laboratoire
+# Migration SEO · SEO migration
 
-**Revue de migration SEO**
+## Zéro boucle. Peut-on lancer la migration ?
 
-Un plan sans boucle peut laisser des URL importantes sans décision. Croisez votre plan CSV avec un inventaire, repérez les absences et examinez les parcours prévus. Fichiers analysés dans le navigateur ; aucun crawl ni trafic prédit.
+Les 14 URL absentes d’un plan fictif de 100 adresses représentent 31 % des clics connus. Retrouvez-les dans l’inventaire et comparez le plan initial au plan complété. Testez aussi deux pages qui forment une boucle alors que chacune a une décision renseignée.
 
-**Ce qu’on observe :** sur le corpus fictif reproductible, 86 décisions sont renseignées pour 100 anciennes URL. Les 14 URL absentes représentent 31 % des 10 000 clics fictifs. Le plan complété atteint 100 % de couverture documentaire, sans prouver la pertinence des destinations ni leur fonctionnement réel.
+[Exercice en français](https://www.edikka.com/bibliotheque/controle-migration-seo#experiment) · [Résultats et fichiers](https://edikkaweb.github.io/seo-migration-review-demo/)
 
-[Démonstration](https://edikkaweb.github.io/seo-migration-review-demo/) · [Code](https://github.com/edikkaweb/seo-migration-review-demo) · [Recette](https://github.com/edikkaweb/seo-migration-review-demo/blob/main/TESTING.md).
+## No redirect loops. Ready to migrate?
 
-Angle d’article : « Un plan sans boucle peut laisser des URL importantes sans décision : démonstration sur un corpus reproductible. »
+In a fictional inventory of 100 URLs, the 14 URLs missing from the plan account for 31% of recorded clicks. Compare the original and revised plans, then try the two-page loop where both URLs have assigned decisions.
 
-Périmètre : outil de contre-vérification pour agences, consultants SEO et responsables de refonte. Les fonctions structurelles existent dans d’autres outils ; la contribution Edikka porte sur la revue des décisions, la pondération transparente et la reproduction. Aucun résultat client ni effet causal n’est revendiqué. L’intégration associe la bibliothèque et l’Insight Migration SEO FR/EN ; la V1 de la démonstration reste française et sa langue est indiquée sur le parcours anglais.
+[English exercise](https://www.edikka.com/en/library/seo-migration-review#experiment) · [Results and files](https://edikkaweb.github.io/seo-migration-review-demo/index-en.html)

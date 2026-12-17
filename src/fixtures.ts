@@ -94,6 +94,13 @@ export function fixtures() {
     "plan-exemple.csv": make(ph, p),
     "inventaire-exemple.csv": make(ih, i),
     "plan-complete.csv": make(ph, completed),
+    "plan-boucle.csv": make(ph, [
+      ["https://atelier.example/a", "redirect", "https://atelier.example/b", "301", ""],
+      ["https://atelier.example/b", "redirect", "https://atelier.example/a", "301", ""],
+    ]),
+    "inventaire-boucle.csv": make(ih, [
+      ["https://atelier.example/a", 60], ["https://atelier.example/b", 40],
+    ]),
     "plan-anomalies.csv": make(ph, a),
     "inventaire-anomalies.csv": make(ih, [
       ...Array.from(new Set(a.map((x) => x[0])), (u, n) => [

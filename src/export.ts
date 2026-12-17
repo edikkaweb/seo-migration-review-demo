@@ -112,7 +112,16 @@ export function exportPlan(r: Report, delimiter = ";") {
   });
   return csv(headers, rows, delimiter);
 }
-export function exportUnresolved(r: Report, delimiter = ";") {
+const reasons: Record<string,string> = {
+  "URL d’inventaire invalide": "Invalid inventory URL",
+  "URL répétée dans l’inventaire": "Duplicate inventory URL",
+  "Absente du plan": "Not found in plan",
+  "Décisions contradictoires": "Conflicting decisions",
+  "Source = destination sans décision explicite": "Source equals destination without an explicit decision",
+  "Décision à prendre": "Decision pending",
+  "Décision incomplète ou invalide": "Incomplete or invalid decision"
+};
+export function exportUnresolved(r: Report, delimiter = ";", language = "fr") {
   const file = r.inventoryFile;
   const original = file?.headers ?? [];
   const added = [
@@ -158,7 +167,7 @@ export function exportUnresolved(r: Report, delimiter = ";") {
           i.url.fragment,
           i.clicks,
           i.clicksState,
-          i.reason,
+          language === "en" ? reasons[i.reason] ?? "Decision needs review" : i.reason,
           i.planRows.map((n) => r.plan[n].record).join("|"),
           i.candidates.join("|"),
         );

@@ -1,7 +1,7 @@
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
-const root = path.resolve("dist"),
+const root = path.resolve(process.argv.includes("--pages") ? "build/pages" : "dist"),
   port = Number(process.env.PORT || 4179),
   prefix = "/seo-migration-review-demo/";
 const mime = {
@@ -10,6 +10,7 @@ const mime = {
   ".css": "text/css; charset=utf-8",
   ".csv": "text/csv; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".md": "text/plain; charset=utf-8",
 };
 http

@@ -82,6 +82,7 @@ export function analyze(
           ),
           clicks: c.value,
           clicksState: c.state,
+          invalidValue: c.state === "invalid" ? cell(original,inventoryMap,"clicks").slice(0,120) : undefined,
           category: "unresolved",
           reason: "",
           planRows: [],

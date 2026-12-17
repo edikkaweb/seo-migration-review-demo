@@ -1,3 +1,4 @@
+import { VERSION, METHOD_VERSION } from "../.compiled/types.js";
 import { build } from "esbuild";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -99,7 +100,7 @@ await fs.copyFile(
   "node_modules/papaparse/LICENSE",
   "dist/docs/PAPA-PARSE-LICENSE.txt",
 );
-// Actions publishes dist directly; no Jekyll marker is needed or uploaded.
+// Keep the offline application manifest separate from the public evidence build.
 const files = async (dir) => {
   const arr = [];
   for (const e of await fs.readdir(dir, { withFileTypes: true })) {
@@ -109,7 +110,7 @@ const files = async (dir) => {
   }
   return arr;
 };
-const manifest = { application: "1.0.0", method: "1.0.0", files: [] };
+const manifest = { application: VERSION, method: METHOD_VERSION, files: [] };
 for (const file of (await files("dist")).sort()) {
   const b = await fs.readFile(file);
   manifest.files.push({

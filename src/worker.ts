@@ -1,3 +1,4 @@
+import { inspect } from "./inspect";
 import { parse, decode, suggest } from "./csv";
 import { analyze } from "./engine";
 import { fixtures } from "./fixtures";
@@ -23,6 +24,10 @@ function summary(r: Report) {
   return {
     metrics: r.metrics,
     planCount: r.plan.length,
+    codes: r.findings.reduce<Record<string, number>>((acc, f) => {
+      acc[f.code] = (acc[f.code] ?? 0) + 1;
+      return acc;
+    }, {}),
     inventoryCount: r.inventory.length,
     findings: {
       error: r.findings.filter((f) => f.severity === "error").length,
@@ -46,6 +51,10 @@ scope.onmessage = (event) => {
     let value: unknown;
     if (type === "reset") {
       files = {};
+      report = null;
+      value = true;
+    } else if (type === "remove") {
+      delete files[payload.kind];
       report = null;
       value = true;
     } else if (type === "load") {
@@ -89,12 +98,12 @@ scope.onmessage = (event) => {
       report = null;
       const f = fixtures(),
         anomalies = payload === "anomalies";
-      const pn = anomalies
+      const pn = payload === "loop" ? "plan-boucle.csv" : anomalies
           ? "plan-anomalies.csv"
           : payload === "completed"
             ? "plan-complete.csv"
             : "plan-exemple.csv",
-        inn = anomalies ? "inventaire-anomalies.csv" : "inventaire-exemple.csv";
+        inn = payload === "loop" ? "inventaire-boucle.csv" : anomalies ? "inventaire-anomalies.csv" : "inventaire-exemple.csv";
       const p = parse(f[pn], pn),
         i = parse(f[inn], inn);
       files = {};
@@ -122,6 +131,9 @@ scope.onmessage = (event) => {
         payload.options,
       );
       value = summary(report);
+    } else if (type === "inspect") {
+      if (!report) throw new Error("No report");
+      value = inspect(report, payload);
     } else if (type === "table") {
       if (!report) throw new Error("Aucun rapport actuel.");
       const r = report,
@@ -269,7 +281,7 @@ scope.onmessage = (event) => {
             }
           : payload.kind === "plan"
             ? exportPlan(report, payload.delimiter)
-            : exportUnresolved(report, payload.delimiter);
+            : exportUnresolved(report, payload.delimiter, payload.language);
     } else throw new Error("Opération inconnue.");
     scope.postMessage({ id, value });
   } catch (error) {
